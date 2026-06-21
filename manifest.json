@@ -1,0 +1,9 @@
+{
+    "id": "css-boxes",
+    "name": "CSS Boxes",
+    "version": "1.1.0",
+    "minAppVersion": "1.5.0",
+    "description": "Minimal box layout via a fenced code block. Styled by a CSS snippet (boxes.css).",
+    "author": "BradPitfighter",
+    "isDesktopOnly": false
+}
