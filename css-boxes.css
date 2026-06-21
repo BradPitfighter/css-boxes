@@ -1,0 +1,150 @@
+/*                    BASIC BOX IMPLEMENTATION
+*/
+.boxes { 
+        display: grid; 
+        grid-template-columns: var(--tracks, 1fr 1fr);
+        gap: 1.5rem;
+        padding: 0rem;
+        margin-bottom: 0.7rem;
+        align-items: center;
+        border: 0;
+        background: none;
+}
+
+.box {
+        padding: 0;        /* the key change — box has no padding */
+        overflow: hidden;  /* clips full-width images to rounded corners */
+}
+
+/* Space the TEXT away from the edges (note the spaces, not ">") */
+.box :is(p, ul, ol, h1, h2, h3, h4, h5, h6, blockquote, pre):not(:has(img)) {
+        /*padding: 2rem;*/
+        margin: 0rem;
+        padding-bottom: 0rem;
+        background: none;
+}
+.box :is(h3, h4, h5, a):not(:has(img)) {
+        text-align: center;
+        line-height: 100%;
+        padding: 0rem;
+        margin-bottom: 0.5rem;
+}
+
+/* Images fill the column, flush to every edge — nothing to "remove" */
+.box img { display: block; width: 100%; height: auto; }
+.box .image-embed { display: block; }           /* for ![[image.png]] embeds */
+
+
+.boxes.top {
+        align-items: start;
+}
+
+.boxes.single {
+        margin: 0rem -1rem;
+        padding-bottom: 0.5rem;
+        --bw: 1rem;
+}
+.boxes.single .box img {
+        border: 0;
+        border-radius: var(--bw) var(--bw) var(--bw) var(--bw);
+}
+
+/*
+                               CARDS
+*/
+.boxes.card { 
+  gap: 1rem; 
+  background: var(--bgg);
+  /*background: linear-gradient(var(--bgg), var(--background-secondary));*/
+  border-radius: 1rem;
+  margin: 0rem 0rem;
+  /*box-shadow: 1rem 1rem 1rem hsl(0deg 0% 0% / 1);*/
+}
+.boxes.card .box { --pl: 0; --pr: 0; --ipl: 0; --ipr: 0; }  
+.boxes.card .box:first-child { --pl: 1.5rem;  --ipl: 1rem; }
+.boxes.card .box:last-child  { --pr: 1.5rem; --ipr: 1rem; }  /* right column → pad its right */
+/* the only place the text selector appears; images are never matched */
+.boxes.card .box :is(p, ul, ol, blockquote, h1, h2, h3, h4, h5, h6):not(:has(img)) {
+        margin-block: 0.5rem; /* top/bottom margin? 0.6rem; */
+        margin-left: var(--pl);
+        margin-right: var(--pr); 
+}
+.boxes.card .box img { 
+        display: block; width: 100%; height: auto;
+        border: 0; border-radius: var(--ipl) var(--ipr) var(--ipr) var(--ipl);
+}
+.boxes.card .box:not(:has(img))  {
+        padding: 1rem 0rem;
+}
+
+/*.  
+                              DOUBLE COVERS   
+*/
+.boxes.doublecover {
+        gap: 0rem;
+        margin: 0rem -1.5rem;
+        padding-bottom: 0.5rem;
+}
+.boxes.doublecover .box { --cl: 0; --cr: 0; }  
+.boxes.doublecover .box:first-child { --cl: 1rem; }
+.boxes.doublecover .box:last-child  { --cr: 1rem; }  
+.boxes.doublecover .box img {
+        border: 0;
+        border-radius: var(--cl) var(--cr) var(--cr) var(--cl);
+}
+
+
+.boxes.nav { margin: 0rem; }
+.boxes.nav :is(p, ul, ol, h1, h2, h3, h4, h5, h6, blockquote, pre):not(:has(img)) {
+  text-align: center;
+  background: none;
+}
+.boxes.nav a {
+  color: var(--h2);
+}
+
+/*
+                              TABLES
+*/
+.boxes.table { 
+        gap: 1rem; 
+        background: var(--bgg);
+        background: linear-gradient(var(--bgg), var(--background-secondary));
+        border-radius: 1rem 1rem 0rem 0rem;
+        align-items: start;
+        margin: 0rem -1.5rem;
+}
+.boxes.table .box { --pl: 0; --pr: 0; }  
+/*.cols.table .col:first-child { --pl: 1.5rem; }
+.cols.table .col:last-child  { --pr: 1.5rem; }  */
+
+.boxes.table .box :is(table, p, ul, ol, blockquote, h1, h2, h3, h4, h5, h6):not(:has(img)) {
+        margin-block: 0.6rem;
+        margin-left: var(--pl);
+        margin-right: var(--pr); }
+.boxes.table .box img { 
+        display: block; width: 100%; height: auto;
+        border: 0; }
+
+/*
+                                ROW BOXES
+*/
+
+/* direction — written once, reused by any row-box */
+.block-language-boxes:has(.boxes.float-left)  { float: left;  margin: 0 1.5rem 0.6rem 0; }
+.block-language-boxes:has(.boxes.float-right) { float: right; margin: 0 0 0.6rem 1.5rem; }
+
+/* appearance — one example; make as many of these as you like */
+.boxes.aside {
+  grid-template-columns: 1fr;          /* stack contents vertically */
+  gap: 0;
+  background: var(--background-secondary);
+  background: var(--bgg);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  font-size: 0.9em;
+  /*float: left;  margin: 0 1.5rem 0.6rem 0;*/
+}
+.boxes.aside .box:not(:has(img)) { padding: 0.5rem 0.75rem; }
+.boxes.aside .box + .box         { border-top: 1px solid var(--background-modifier-border); }
+.boxes.aside img                 { display: block; width: 100%; }
